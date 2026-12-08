@@ -1,0 +1,7 @@
+{
+  "buildCommand": "echo \"Static frontend\"",
+  "outputDirectory": "frontend",
+  "rewrites": [
+    { "source": "/api/(.*)", "destination": "/api/index" }
+  ]
+}
