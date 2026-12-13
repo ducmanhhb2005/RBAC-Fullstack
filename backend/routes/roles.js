@@ -144,6 +144,7 @@ router.put("/:roleId/permissions", requirePermission("roles:update"), loadRole, 
   if (permissionError) {
     return fail(res, permissionError.status, permissionError.code, "Danh sách quyền không hợp lệ.", permissionError.details);
   }
+  // PUT gửi cả bộ quyền, nhưng chỉ cần kiểm tra những quyền được thêm hoặc gỡ.
   const added = permissions.filter((permission) => !req.role.permissions.includes(permission));
   const removed = req.role.permissions.filter((permission) => !permissions.includes(permission));
   const missing = missingPermissions([...added, ...removed], req.permissions);

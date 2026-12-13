@@ -20,6 +20,7 @@ router.post("/auth/tokens", async (req, res) => {
     return fail(res, 400, "VALIDATION_ERROR", "Dữ liệu đầu vào không hợp lệ.", details);
   }
 
+  // Schema mặc định ẩn passwordHash. Khi đăng nhập mới cần lấy thêm trường này để so khớp mật khẩu.
   const user = await User.findOne({
     email: String(email).trim().toLowerCase(),
   }).select("+passwordHash");

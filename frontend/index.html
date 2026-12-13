@@ -192,6 +192,7 @@
       const permissions = me.permissions || [];
 
       useEffect(() => {
+        // Chờ người dùng ngừng gõ 400 ms rồi mới cập nhật từ khóa tìm kiếm.
         const timer = window.setTimeout(() => setQ(qInput.trim().length >= 2 ? qInput.trim() : ""), 400);
         return () => window.clearTimeout(timer);
       }, [qInput]);
@@ -395,6 +396,7 @@
           ...toAdd.map((roleId) => ({ roleId, promise:api.put(`/users/${user.id}/roles/${roleId}`) })),
           ...toRemove.map((roleId) => ({ roleId, promise:api.delete(`/users/${user.id}/roles/${roleId}`) })),
         ];
+        // Mỗi vai trò có thể lưu thành công hoặc thất bại riêng. allSettled giữ đúng thứ tự để ghép lỗi với roleId.
         const results = await Promise.allSettled(tasks.map((task) => task.promise));
         const failures = results.map((result, index) => ({ result, roleId:tasks[index].roleId }))
           .filter((item) => item.result.status === "rejected");

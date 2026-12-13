@@ -167,6 +167,7 @@ router.delete("/:userId", requirePermission("users:delete"), loadUser, async (re
   if (await isLastSuperAdmin(req.target)) {
     return fail(res, 409, "LAST_SUPER_ADMIN", "Không thể xóa super-admin cuối cùng.");
   }
+  // Xóa mềm để email của tài khoản đã xóa vẫn được giữ chỗ theo BR-01.
   req.target.status = "deleted";
   await req.target.save();
   res.status(204).end();
@@ -182,6 +183,7 @@ router.put("/:userId/roles/:roleId", requirePermission("roles:assign"), loadUser
   if (missing.length) {
     return fail(res, 403, "PRIVILEGE_ESCALATION", `Không thể gán vai trò '${req.role.code}' vì bạn không có quyền: ${missing.join(", ")}.`);
   }
+  // Nếu trình duyệt gửi lại cùng yêu cầu PUT, $addToSet sẽ không thêm trùng vai trò.
   await User.updateOne({ _id: req.target._id }, { $addToSet: { roles: req.role._id } });
   res.status(204).end();
 });

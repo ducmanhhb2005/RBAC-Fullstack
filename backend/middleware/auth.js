@@ -17,6 +17,7 @@ async function authenticate(req, res, next) {
       : fail(res, 401, "INVALID_TOKEN", "Access token không hợp lệ.");
   }
 
+  // Đọc lại vai trò để việc thu hồi quyền có hiệu lực ngay ở yêu cầu tiếp theo, dù JWT vẫn còn hạn.
   const user = await User.findById(payload.sub).populate("roles");
   if (!user || user.status !== "active") {
     return fail(res, 401, "INVALID_TOKEN", "Phiên đăng nhập không còn hiệu lực.");
