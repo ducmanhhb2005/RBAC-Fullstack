@@ -23,6 +23,7 @@ router.post("/auth/tokens", async (req, res) => {
   // Schema mặc định ẩn passwordHash. Khi đăng nhập mới cần lấy thêm trường này để so khớp mật khẩu.
   const user = await User.findOne({
     email: String(email).trim().toLowerCase(),
+    status: { $ne: "deleted" },
   }).select("+passwordHash");
   const ok = user && user.passwordHash
     ? await bcrypt.compare(String(password), user.passwordHash)
