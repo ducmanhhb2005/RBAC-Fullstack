@@ -10,9 +10,16 @@ async function ensureMongoConnection() {
     throw new Error("MONGODB_URI is not configured");
   }
   if (!connectionPromise) {
-    connectionPromise = mongoose.connect(process.env.MONGODB_URI);
+    const uri = process.env.MONGODB_URI;
+    // Vercel's Atlas integration provides a cluster URI without a database name.
+    const useDefault = uri.startsWith("mongodb+srv://") && new URL(uri).pathname.length <= 1;
+    connectionPromise = mongoose.connect(uri, useDefault ? { dbName: "it4409_rbac" } : {});
   }
-  await connectionPromise;
+  try {
+    await connectionPromise;
+  } finally {
+    connectionPromise = undefined;
+  }
 }
 
 module.exports = async (req, res) => {
