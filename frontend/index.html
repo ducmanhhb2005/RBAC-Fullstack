@@ -336,7 +336,9 @@
           await onSaved();
         } catch (error) {
           const serverError = error.response?.data?.error;
-          if (serverError?.details) {
+          if (serverError?.code === "EMAIL_ALREADY_EXISTS") {
+            setErrors({ email: serverError.message });
+          } else if (serverError?.details) {
             const fieldErrors = {};
             for (const item of serverError.details) fieldErrors[item.field] = item.message;
             setErrors(fieldErrors);
