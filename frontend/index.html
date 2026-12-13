@@ -30,6 +30,7 @@
     .toolbar input { flex:1 1 220px; }
     .toolbar select { width:auto; min-width:150px; }
     .table-wrap { overflow-x:auto; }
+    .count { text-align:center; white-space:nowrap; font-variant-numeric:tabular-nums; }
     table { width:100%; border-collapse:collapse; min-width:760px; }
     th,td { text-align:left; border-bottom:1px solid #edf0f4; padding:10px 8px; }
     th { background:#f8fafc; }
@@ -468,11 +469,17 @@
       return <div className="card">
         <div className="toolbar">{me.permissions.includes("roles:create") && <button className="primary" onClick={() => setModal({ role:null })}>+ Thêm vai trò</button>}</div>
         <div className="table-wrap"><table>
-          <thead><tr><th>Mã</th><th>Tên</th><th>Quyền</th><th>Người dùng</th><th>Loại</th><th>Thao tác</th></tr></thead>
+          <thead><tr>
+            <th>Mã</th><th>Tên</th><th>Quyền</th>
+            <th className="count">Số quyền</th><th className="count">Số người dùng</th>
+            <th>Loại</th><th>Thao tác</th>
+          </tr></thead>
           <tbody>{roles.map((role) => <tr key={role.id}>
             <td>{role.code}</td><td>{role.name}<div className="muted">{role.description || ""}</div></td>
             <td>{role.permissions.slice(0,5).map((permission) => <span className="badge" key={permission}>{permission}</span>)}{role.permissions.length > 5 ? "…" : ""}</td>
-            <td>{role.userCount}</td><td>{role.isSystem ? <span className="badge system">Hệ thống</span> : "Tùy chỉnh"}</td>
+            <td className="count">{role.permissions.length}</td>
+            <td className="count">{role.userCount}</td>
+            <td>{role.isSystem ? <span className="badge system">Hệ thống</span> : "Tùy chỉnh"}</td>
             <td><div className="actions">
               {me.permissions.includes("roles:update") && <button onClick={() => setModal({ role })}>Sửa</button>}
               {me.permissions.includes("roles:delete") && !role.isSystem && <button className="danger" onClick={() => removeRole(role)}>Xóa</button>}
